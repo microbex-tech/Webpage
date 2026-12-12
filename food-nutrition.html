@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Food &amp; Nutrition | Microbex</title>
   <meta name="description" content="Microbex is currently preparing the Food and Nutrition page. Please check back soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" type="image/png" href="assets/images/microbex%20-%20only%20Logo.png" />
 </head>
@@ -33,6 +37,100 @@
     </div>
   </section>
 
+  <!-- Philosophy card -->
+  <section class="section section-white">
+    <div class="container philosophy-layout reveal">
+      <div class="philosophy-card">
+
+        <div class="philosophy-copy">
+          <h2>Our Food &amp; Nutrition Philosophy<span class="philosophy-dot">.</span></h2>
+          <span class="philosophy-bar" aria-hidden="true"></span>
+          <p class="philosophy-statement">Traditional Values.<br>Thoughtful Choices.<br>Modern Lifestyles.</p>
+        </div>
+
+        <div class="philosophy-media">
+          <img
+            src="assets/images/Food%20Philosophy%20Card.webp"
+            alt="Bowls of yellow and red millet, and laddoos in a clay bowl, with green leaves"
+          />
+        </div>
+
+      </div>
+
+      <p class="philosophy-note">We believe better food choices begin with good ingredients, traditional wisdom, and a balance of nutrition, taste, convenience, and affordability.</p>
+    </div>
+  </section>
+
+  <!-- Healthy Snacking card -->
+  <section class="section section-white">
+    <div class="snack-card reveal">
+
+      <div class="snack-copy">
+        <h2>Healthy Snacking<span class="snack-dot">.</span></h2>
+        <span class="snack-bar" aria-hidden="true"></span>
+        <p class="snack-text">Traditional favorites and millet-based snacks, thoughtfully selected for everyday enjoyment.</p>
+      </div>
+
+      <div class="snack-media">
+        <img
+          src="assets/images/Healthy%20Snacking%20Card.webp"
+          alt="Crisp snacks and millet biscuits on a wooden board and in bowls"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Side-by-side cards: Ready-to-Cook (left) and Food Gifting (right) -->
+  <section class="section section-white">
+    <div class="duo-layout">
+
+      <div class="duo-card reveal">
+        <div class="duo-copy">
+          <h2>Ready-to-Cook &amp; Food Essentials<span class="duo-dot">.</span></h2>
+          <span class="duo-bar" aria-hidden="true"></span>
+          <p class="duo-text">Traditional grains, millets, flours, and convenient food essentials for everyday cooking.</p>
+        </div>
+        <div class="duo-media duo-media--ready">
+          <img
+            src="assets/images/Ready-to-Cook%20Card.webp"
+            alt="Bowls of yellow millet and flour, and a wooden scoop of millet on a jute mat"
+          />
+        </div>
+      </div>
+
+      <div class="duo-card reveal">
+        <div class="duo-copy">
+          <h2>Food Gifting<span class="duo-dot">.</span></h2>
+          <span class="duo-bar" aria-hidden="true"></span>
+          <p class="duo-text">Curated food hampers and thoughtful collections for festive celebrations, corporate gifting, and special occasions.</p>
+        </div>
+        <div class="duo-media duo-media--gifting">
+          <img
+            src="assets/images/Food%20Gifting%20Card.webp"
+            alt="Gift basket with snack pouches, biscuits and laddoos, tied with a green ribbon"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Our Food & Nutrition Philosophy values card: heading sits on the illustration's top band -->
+  <section class="section section-white">
+    <div class="values-card reveal">
+      <div class="values-head">
+        <h2>Our Food &amp; Nutrition Philosophy<span class="duo-dot">.</span></h2>
+        <span class="values-bar" aria-hidden="true"></span>
+      </div>
+      <img
+        class="values-img"
+        src="assets/images/Philosophy%20Values%20Card.webp"
+        alt="Six icons with labels: Nutritional Value, Traditional Grains and Ingredients, Ingredient Quality, Taste, Convenience and Affordability"
+      />
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -50,5 +148,22 @@
       <p>&copy; 2026 Microbex Agritech LLP. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          /* Play in when the card enters the screen, and reset when it leaves,
+             so it animates again on every scroll past it (up or down). */
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>
