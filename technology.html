@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tech Solutions | Microbex</title>
   <meta name="description" content="Microbex is currently preparing the Tech Solutions page. Please check back soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&display=swap" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" type="image/png" href="assets/images/microbex%20-%20only%20Logo.png" />
 </head>
@@ -24,16 +28,78 @@
   </header>
 
   <section class="hero">
-    <div class="container narrow">
-      <div class="section-heading center">
-        <p class="eyebrow">TECH SOLUTIONS</p>
-        <h1>We&rsquo;re Building This Section</h1>
+    <div class="hero-image">
+      <img
+        class="hero-photo"
+        src="assets/images/Technology%20Hero.webp"
+        alt="Technology That Drives Business Growth. A dashboard of growth charts surrounded by icons for AI, retail, commerce, agriculture and logistics."
+      />
+    </div>
+  </section>
+
+  <!-- Analytics & Data AI card: copy on the left, photo on the right -->
+  <section class="section section-white">
+    <div class="feature-card reveal">
+
+      <div class="feature-copy">
+        <h2>Analytics &amp; Data AI<span class="feature-dot">.</span></h2>
+        <span class="feature-bar" aria-hidden="true"></span>
+        <p class="feature-text">Turning business data into actionable insights that improve decision-making, optimize operations, and drive sales growth.</p>
       </div>
-      <div class="intro-copy">
-        <p>This page will soon include more about the practical technology and AI-led solutions Microbex is developing.</p>
-        <p>We&rsquo;re still working on the content, but we&rsquo;d be glad to connect if you want to learn more now.</p>
-        <a href="contact.html" class="btn btn-primary">Talk To Us</a>
+
+      <div class="feature-media">
+        <img
+          src="assets/images/Analytics%20Data%20AI%20Card.webp"
+          alt="Three wooden blocks with AI, growth-chart and target icons on a wooden table, in front of a green background"
+        />
       </div>
+
+    </div>
+  </section>
+
+  <!-- Two cards side by side: Technology Consulting (left) and Connected Sales Channels (right) -->
+  <section class="section section-white">
+    <div class="duo-layout">
+
+      <div class="duo-card reveal">
+        <div class="duo-copy">
+          <h2>Connected Sales Channels<span class="duo-dot">.</span></h2>
+          <span class="duo-bar" aria-hidden="true"></span>
+          <p class="duo-text">Unify orders, customers, and sales across channels.</p>
+        </div>
+        <div class="duo-media duo-media--channels">
+          <img
+            src="assets/images/Connected%20Sales%20Channels%20Card.webp"
+            alt="A shopping cart with a parcel, a phone showing a messaging app, and a shop front with parcels on a wooden table"
+          />
+        </div>
+      </div>
+
+      <div class="duo-card reveal">
+        <div class="duo-copy">
+          <h2>Technology Consulting for Agri &amp; Food<span class="duo-dot">.</span></h2>
+          <span class="duo-bar" aria-hidden="true"></span>
+          <p class="duo-text">Drive business transformation with the right technology.</p>
+        </div>
+        <div class="duo-media duo-media--consulting">
+          <img
+            src="assets/images/Technology%20Consulting%20Card.webp"
+            alt="Green crop field at sunrise with connected hexagon icons for growth, delivery, people and operations"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Our Technology Philosophy card: the heading, underline and icons are part of the image -->
+  <section class="section section-white">
+    <div class="values-card reveal">
+      <img
+        class="values-img"
+        src="assets/images/Technology%20Philosophy%20Card.webp"
+        alt="Our Technology Philosophy: Business First, Simple and Scalable, Connected Ecosystem, and Sustainable Impact"
+      />
     </div>
   </section>
 
@@ -54,5 +120,22 @@
       <p>&copy; 2026 Microbex Agritech LLP. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          /* Play in when the card enters the screen, and reset when it leaves,
+             so it animates again on every scroll past it (up or down). */
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>
