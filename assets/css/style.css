@@ -1012,6 +1012,32 @@ a {
   left: calc(100cqh * -1318 / 650);
 }
 
+/* Home page Food & Nutrition card: the image is the whole card and the whole card is a link.
+   Keeps the image's own proportions (1774 x 887). */
+.home-card {
+  display: block;
+  width: calc(100% - 112px);
+  margin: 0 auto;
+  overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.home-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-card:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.home-card:focus-visible {
+  outline: 3px solid var(--brand-yellow);
+  outline-offset: 4px;
+}
+
 /* Light scroll reveal: cards fade and rise once as they enter the screen.
    Only applies when JavaScript is running (html.js), so content is never hidden without it. */
 .js .reveal {
@@ -1321,6 +1347,10 @@ a {
 
   .duo-text {
     font-size: 1rem;
+  }
+
+  .home-card {
+    width: calc(100% - 32px);
   }
 
   /* Phone and tablet: the cards stack, so each box needs a minimum height to show its photo */
