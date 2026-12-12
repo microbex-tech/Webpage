@@ -17,6 +17,7 @@
   --text-dark: #1f2a24;
   --text-muted: #4b5563;
   --white: #ffffff;
+  --about-h1-size: clamp(2.4rem, 5vw, 3.6rem);
   --off-white: #fafaf7;
   --shadow-soft: 0 12px 30px rgba(7, 67, 40, 0.08);
   --shadow-light: 0 8px 20px rgba(7, 67, 40, 0.06);
@@ -580,7 +581,7 @@ a {
 
 /* About page */
 .about-heading h1 {
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-size: var(--about-h1-size);
   line-height: 1.1;
   color: var(--brand-green);
   text-align: left;
@@ -589,9 +590,9 @@ a {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.2fr;
   gap: 48px;
-  align-items: center;
+  align-items: stretch;
 }
 
 .about-copy p {
@@ -604,14 +605,334 @@ a {
   margin-bottom: 0;
 }
 
+.about-media {
+  display: flex;
+  flex-direction: column;
+  /* Runs from the first paragraph to the last paragraph (stretches to the text column).
+     Extends a little into the gap on the left and out to the screen edge on the right
+     (16px kept for the scrollbar). */
+  align-self: stretch;
+  margin: 0 calc(-1 * clamp(0px, (100vw - var(--max-width)) / 2 - 16px, 120px)) 0 -24px;
+}
+
 .about-media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 360px;
+  flex: 1;
+  min-height: 0;
   object-fit: cover;
   object-position: left center;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
+}
+
+/* Philosophy card (image one side, text the other) */
+.philosophy-card {
+  display: grid;
+  grid-template-columns: 1fr 312px;
+  align-items: stretch;
+  height: 440px;
+  border: 10px solid var(--brand-yellow);
+  border-radius: 0;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.philosophy-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 40px;
+}
+
+.philosophy-copy h2 {
+  font-size: clamp(2.2rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--brand-green);
+  margin-bottom: 24px;
+}
+
+.philosophy-dot {
+  color: var(--white);
+}
+
+/* Small yellow underline under the heading, same as the other cards */
+.philosophy-bar {
+  display: block;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand-yellow);
+  margin-bottom: 36px;
+}
+
+.philosophy-statement {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--brand-green);
+  margin-bottom: 0;
+}
+
+/* Paragraph sits beside the card, outside the box */
+.philosophy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 820px) 1fr;
+  gap: 48px;
+  align-items: center;
+  /* Wider than the standard container so the card sits closer to the left edge */
+  width: calc(100% - 112px);
+  max-width: none;
+  margin: 0 auto;
+}
+
+.philosophy-note {
+  color: var(--brand-green);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Photo is cropped out of the card image: x 1130-1688, y 70-822 of the 1754 x 897 image.
+   This leaves out the printed text and the yellow dot. The curved left edge matches the design. */
+.philosophy-media {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 60% 0 0 50% / 50% 0 0 50%;
+}
+
+.philosophy-media img {
+  position: absolute;
+  max-width: none;
+  width: 314.34%;
+  height: auto;
+  left: -202.51%;
+  top: -9.31%;
+}
+
+/* Two cards side by side: Ready-to-Cook (left) and Food Gifting (right).
+   The photo box is sized by height (300px inside the border). Its image is scaled from the
+   source crop (y 25-845 of the 1755 x 896 image), so the photo keeps its proportions. */
+.duo-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: calc(100% - 112px);
+  margin: 0 auto;
+}
+
+.duo-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  height: 440px;
+  border: 10px solid var(--brand-yellow);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.duo-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 32px;
+}
+
+.duo-copy h2 {
+  font-size: clamp(1.7rem, 2vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--brand-green);
+  margin-bottom: 16px;
+}
+
+.duo-dot {
+  color: var(--brand-yellow);
+}
+
+.duo-bar {
+  display: block;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand-yellow);
+  margin-bottom: 18px;
+}
+
+.duo-text {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--brand-green);
+}
+
+/* Photo box: container units let the image scale with the box height */
+.duo-media {
+  position: relative;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+
+.duo-media img {
+  position: absolute;
+  max-width: none;
+  width: auto;
+  /* Source crop is 820px tall (y 25-845) on an 896px image */
+  height: calc(100cqh * 896 / 820);
+  top: calc(100cqh * -25 / 820);
+}
+
+.duo-media--ready {
+  border-radius: 76% 0 0 24% / 63% 0 0 37%;
+}
+
+.duo-media--ready img {
+  left: calc(100cqh * -960 / 820);
+}
+
+.duo-media--gifting {
+  border-radius: 74% 0 0 21% / 65% 0 0 35%;
+}
+
+.duo-media--gifting img {
+  left: calc(100cqh * -1000 / 820);
+}
+
+/* Full-width values card: the illustration fills the box and the heading sits in its top band */
+.values-card {
+  position: relative;
+  width: calc(100% - 112px);
+  height: 440px;
+  margin: 0 auto;
+  border: 10px solid var(--brand-yellow);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.values-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.values-head {
+  position: absolute;
+  top: 14px;
+  left: 36px;
+  z-index: 1;
+}
+
+.values-head h2 {
+  font-size: clamp(1.8rem, 2.2vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--brand-green);
+  margin-bottom: 8px;
+}
+
+.values-bar {
+  display: block;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand-yellow);
+}
+
+/* Healthy Snacking card: same look as the philosophy card, spans the page width */
+.snack-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  width: calc(100% - 112px);
+  margin: 0 auto;
+  border: 10px solid var(--brand-yellow);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.snack-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 56px;
+}
+
+.snack-copy h2 {
+  font-size: clamp(2.2rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand-green);
+  margin-bottom: 24px;
+}
+
+.snack-dot {
+  color: var(--brand-yellow);
+}
+
+.snack-bar {
+  display: block;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand-yellow);
+  margin-bottom: 36px;
+}
+
+.snack-text {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--brand-green);
+}
+
+/* Photo cropped from the card image (x 910-1706, y 25-850 of 1754 x 896).
+   Height matches the philosophy card; width follows the crop's proportions. */
+.snack-media {
+  position: relative;
+  height: 420px;
+  aspect-ratio: 796 / 825;
+  overflow: hidden;
+  border-radius: 68% 0 0 24% / 62% 0 0 38%;
+}
+
+.snack-media img {
+  position: absolute;
+  max-width: none;
+  width: 220.36%;
+  height: auto;
+  left: -114.32%;
+  top: -3.03%;
+}
+
+/* Light scroll reveal: cards fade and rise once as they enter the screen.
+   Only applies when JavaScript is running (html.js), so content is never hidden without it. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Contact preview */
@@ -802,6 +1123,151 @@ a {
   .six-grid,
   .four-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-media {
+    order: -1;
+    margin: 0;
+    height: auto;
+    align-self: auto;
+  }
+
+  .about-media img {
+    flex: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .philosophy-layout {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    max-width: var(--max-width);
+  }
+
+  /* Phone: photo stays on the right, text sits beside it on the left */
+  .philosophy-card {
+    grid-template-columns: minmax(0, 1fr) 40%;
+  }
+
+  .philosophy-copy {
+    padding: 28px 18px;
+  }
+
+  .snack-card {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    width: calc(100% - 32px);
+  }
+
+  .snack-copy {
+    padding: 28px 18px;
+  }
+
+  .snack-copy h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .snack-bar {
+    width: 80px;
+    margin-bottom: 18px;
+  }
+
+  .snack-text {
+    font-size: 1rem;
+  }
+
+  .snack-media {
+    height: auto;
+    width: 100%;
+    align-self: center;
+  }
+
+  .philosophy-copy h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .philosophy-statement {
+    font-size: 1.25rem;
+  }
+
+  .philosophy-note {
+    font-size: 1.2rem;
+  }
+
+  /* Phone: cards stack one above the other, photo stays on the right */
+  .duo-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: calc(100% - 32px);
+  }
+
+  .duo-card {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    height: auto;
+  }
+
+  .duo-copy {
+    padding: 22px 18px;
+  }
+
+  .duo-copy h2 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+  }
+
+  .duo-bar {
+    width: 60px;
+    margin-bottom: 12px;
+  }
+
+  .duo-text {
+    font-size: 1rem;
+  }
+
+  /* Phone: boxes grow with their content instead of a fixed height */
+  .philosophy-card {
+    height: auto;
+  }
+
+  .philosophy-media {
+    height: auto;
+    aspect-ratio: 558 / 752;
+    align-self: center;
+  }
+
+  .values-card {
+    width: calc(100% - 32px);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .values-head {
+    position: static;
+    padding: 22px 18px 12px;
+  }
+
+  .values-head h2 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+
+  .values-bar {
+    width: 60px;
+  }
+
+  .values-img {
+    position: static;
+    height: auto;
+    width: 100%;
+  }
+
+  .philosophy-media {
+    max-width: none;
+    margin: 0;
+    width: 100%;
+    align-self: center;
   }
 
   .cta-box {
