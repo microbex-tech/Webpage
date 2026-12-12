@@ -804,6 +804,33 @@ a {
   left: calc(100cqh * -1000 / 820);
 }
 
+/* Tech Solutions duo cards. Photos are cropped from square card images (1254 x 1254).
+   Sizes use the card width (cqw) so each crop keeps the photo's proportions. */
+.duo-media--consulting {
+  border-radius: 71% 0 0 29% / 55% 0 0 45%;
+}
+
+/* Scale = whichever is larger of "fit the width" or "fit the height", so the crop always fills the box.
+   Crop: x 530-1205, y 80-1200 of the 1254 x 1254 image. */
+.duo-media--consulting img {
+  width: calc(1254 * max(100cqw / 675, 100cqh / 1120));
+  height: auto;
+  left: calc(-530 * max(100cqw / 675, 100cqh / 1120));
+  top: calc(50cqh - 640 * max(100cqw / 675, 100cqh / 1120));
+}
+
+.duo-media--channels {
+  border-radius: 72% 0 0 31% / 56% 0 0 44%;
+}
+
+/* Crop: x 460-1205, y 60-1195 of the 1254 x 1254 image. */
+.duo-media--channels img {
+  width: calc(1254 * max(100cqw / 745, 100cqh / 1135));
+  height: auto;
+  left: calc(-460 * max(100cqw / 745, 100cqh / 1135));
+  top: calc(50cqh - 627 * max(100cqw / 745, 100cqh / 1135));
+}
+
 /* Full-width values card: the illustration fills the box and the heading sits in its top band */
 .values-card {
   position: relative;
@@ -912,6 +939,77 @@ a {
   height: auto;
   left: -114.32%;
   top: -3.03%;
+}
+
+/* Analytics & Data AI card (Tech Solutions): same formatting as the Healthy Snacking card.
+   Photo crop from the card image: x 1318-1944, y 52-702 of the 2000 x 750 image.
+   The photo box is 420px tall inside the border; the image is scaled from that crop. */
+.feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  width: calc(100% - 112px);
+  height: 440px;
+  margin: 0 auto;
+  border: 10px solid var(--brand-yellow);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.feature-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 56px 56px;
+}
+
+.feature-copy h2 {
+  font-size: clamp(2.2rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand-green);
+  margin-bottom: 24px;
+}
+
+.feature-dot {
+  color: var(--brand-yellow);
+}
+
+.feature-bar {
+  display: block;
+  width: 150px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--brand-yellow);
+  margin-bottom: 36px;
+}
+
+.feature-text {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--brand-green);
+}
+
+.feature-media {
+  position: relative;
+  height: 100%;
+  width: 405px;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 70% 0 0 21% / 50% 0 0 50%;
+}
+
+.feature-media img {
+  position: absolute;
+  max-width: none;
+  width: auto;
+  /* Crop is 650px tall (y 52-702) on a 750px image; 1318px from the left edge */
+  height: calc(100cqh * 750 / 650);
+  top: calc(100cqh * -52 / 650);
+  left: calc(100cqh * -1318 / 650);
 }
 
 /* Light scroll reveal: cards fade and rise once as they enter the screen.
@@ -1225,6 +1323,11 @@ a {
     font-size: 1rem;
   }
 
+  /* Phone and tablet: the cards stack, so each box needs a minimum height to show its photo */
+  .duo-card {
+    min-height: 300px;
+  }
+
   /* Phone: boxes grow with their content instead of a fixed height */
   .philosophy-card {
     height: auto;
@@ -1261,6 +1364,37 @@ a {
     position: static;
     height: auto;
     width: 100%;
+  }
+
+  /* Analytics card on phones: stacks to full width, photo stays on the right */
+  .feature-card {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    width: calc(100% - 32px);
+    height: auto;
+  }
+
+  .feature-copy {
+    padding: 28px 18px;
+  }
+
+  .feature-copy h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-bar {
+    width: 80px;
+    margin-bottom: 18px;
+  }
+
+  .feature-text {
+    font-size: 1rem;
+  }
+
+  /* Stretch to the row height; size containment means it cannot set its own height */
+  .feature-media {
+    width: 100%;
+    height: 100%;
   }
 
   .philosophy-media {
